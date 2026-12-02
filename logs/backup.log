@@ -8,3 +8,5 @@
 [2026-11-23 05:16:09] [INFO] [User:adis] [PID:9196] Restore succeeded: 3 item(s) successfully restored to '/home/adis/Documents/UAS-SO/final-project-so-group5/restore_test'.
 [2026-11-23 05:16:35] [ERROR] [User:adis] [PID:9280] Validasi gagal: Direktori sumber '/tmp/uji_5a_kosong' kosong (0 berkas).
 [2026-11-23 05:16:35] [ERROR] [User:adis] [PID:9289] Arsip gagal: Direktori tujuan '/tmp/uji_5a_readonly' tidak memiliki izin tulis (read-only).
+[2026-12-02 17:53:17] [INFO] [User:shahzaib12] [PID:4392] Arsip sukses: 'backups/backup_20261202_175317.tar.gz' terbentuk (4 entri, permission 640).
+[2026-12-02 17:53:17] [ERROR] [User:shahzaib12] [PID:4414] Arsip gagal: Direktori tujuan '/tmp/uji_5a_readonly' tidak memiliki izin tulis (read-only).

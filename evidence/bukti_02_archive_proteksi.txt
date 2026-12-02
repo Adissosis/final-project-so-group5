@@ -1,0 +1,48 @@
+shahzaib12@pso-2510512901:~/final-project-so-group5$ mkdir -p backups
+chmod +x scripts/*.sh tests/*.sh
+./tests/setup_dummy.sh
+[OK] Data dummy siap:
+- Sumber valid    : /home/shahzaib12/final-project-so-group5/tests/data_dummy (3 berkas)
+- Sumber kosong   : /tmp/uji_5a_kosong
+- Tujuan readonly : /tmp/uji_5a_readonly
+
+shahzaib12@pso-2510512901:~/final-project-so-group5$ ./scripts/02_archive.sh tests/data_dummy backups
+echo "Exit status positif 02_archive (harus 0): $?"
+ls -l backups/
+
+./scripts/02_archive.sh tests/data_dummy /tmp/uji_5a_readonly
+echo "Exit status negatif 02_archive (harus 3): $?"
+[2026-12-02 17:53:17] [INFO] [User:shahzaib12] [PID:4392] Arsip sukses: 'backups/backup_20261202_175317.tar.gz' terbentuk (4 entri, permission 640).
+backups/backup_20261202_175317.tar.gz
+Exit status positif 02_archive (harus 0): 0
+total 4
+-rw-r----- 1 shahzaib12 shahzaib12 307 Dec  2 17:53 backup_20261202_175317.tar.gz
+[2026-12-02 17:53:17] [ERROR] [User:shahzaib12] [PID:4414] Arsip gagal: Direktori tujuan '/tmp/uji_5a_readonly' tidak memiliki izin tulis (read-only).
+Exit status negatif 02_archive (harus 3): 3
+
+shahzaib12@pso-2510512901:~/final-project-so-group5$ sudo groupadd -f backup_grp
+sudo useradd -m -G backup_grp user_auditor 2>/dev/null || true
+sudo useradd -m user_tamu 2>/dev/null || true
+
+sudo mkdir -p /opt/uji_proteksi_5a
+sudo cp "$(ls -t backups/*.tar.gz | head -n 1)" /opt/uji_proteksi_5a/arsip_uji.tar.gz
+sudo chown "$USER":backup_grp /opt/uji_proteksi_5a /opt/uji_proteksi_5a/arsip_uji.tar.gz
+sudo chmod 750 /opt/uji_proteksi_5a
+sudo chmod 640 /opt/uji_proteksi_5a/arsip_uji.tar.gz
+ls -ld /opt/uji_proteksi_5a /opt/uji_proteksi_5a/arsip_uji.tar.gz
+
+sudo -u user_auditor head -c 20 /opt/uji_proteksi_5a/arsip_uji.tar.gz > /dev/null 
+echo "Exit status user_auditor baca (harus 0): $?"
+
+sudo -u user_auditor sh -c 'echo "edit" >> /opt/uji_proteksi_5a/arsip_uji.tar.gz' 
+echo "Exit status user_auditor tulis (harus != 0): $?"
+
+sudo -u user_tamu ls /opt/uji_proteksi_5a
+echo "Exit status user_tamu akses (harus != 0): $?"
+drwxr-x--- 2 shahzaib12 backup_grp 4096 Dec  2 17:54 /opt/uji_proteksi_5a
+-rw-r----- 1 shahzaib12 backup_grp  307 Dec  2 17:54 /opt/uji_proteksi_5a/arsip_uji.tar.gz
+Exit status user_auditor baca (harus 0): 0
+sh: 1: cannot create /opt/uji_proteksi_5a/arsip_uji.tar.gz: Permission denied
+Exit status user_auditor tulis (harus != 0): 2
+ls: cannot open directory '/opt/uji_proteksi_5a': Permission denied
+Exit status user_tamu akses (harus != 0): 2
