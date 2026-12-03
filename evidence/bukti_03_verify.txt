@@ -1,25 +1,53 @@
+========================================================================
+BUKTI PENGUJIAN H-7 — ANGGOTA 3 (VERIFIKASI INTEGRITAS CHECKSUM)
+========================================================================
+Penanggung Jawab : Zaidan Rasyid Prihantoro (2510512088)
+Modul Script     : scripts/03_verify.sh
+Tanggal Uji      : 03 Desember 2026
+========================================================================
+
+[1] PEMERIKSAAN PERMISSION BERKAS CHECKSUM (chmod 640)
+------------------------------------------------------------------------
 zaidan@ZaidanRP:~/final-project-so-group5$ ls -l "${ARSIP}.sha256"
 -rw-r----- 1 zaidan zaidan 141 Dec  3 17:18 backups/backup_20261203_171813.tar.gz.sha256
+
+
+[2] UJI POSITIF (+) — VERIFIKASI ARSIP ASLI (EXPECTED: EXIT STATUS 0)
+------------------------------------------------------------------------
 zaidan@ZaidanRP:~/final-project-so-group5$ ./scripts/03_verify.sh check "$ARSIP"
 [2026-12-03 17:18:45] [INFO] [User:zaidan] [PID:763] Verifikasi integritas LOLOS untuk 'backups/backup_20261203_171813.tar.gz'.
+
 zaidan@ZaidanRP:~/final-project-so-group5$ echo "Exit status Positif Anggota 3 (harus 0): $?"
 Exit status Positif Anggota 3 (harus 0): 0
+
 zaidan@ZaidanRP:~/final-project-so-group5$ cat "${ARSIP}.sha256"
 c0a10e348d924a8e5f2b6637a842d75e0a426d23fbec99e00bb0c2be7e42a918  /home/zaidan/final-project-so-group5/backups/backup_20261203_171813.tar.gz
+
+
+[3] UJI NEGATIF (-) — MODIFIKASI SALINAN ARSIP (EXPECTED: EXIT STATUS 4)
+------------------------------------------------------------------------
 zaidan@ZaidanRP:~/final-project-so-group5$ cp "$ARSIP" /tmp/uji_arsip_zaidan.tar.gz
 zaidan@ZaidanRP:~/final-project-so-group5$ ./scripts/03_verify.sh generate /tmp/uji_arsip_zaidan.tar.gz
 [2026-12-03 17:19:55] [INFO] [User:zaidan] [PID:813] Checksum dibuat: /tmp/uji_arsip_zaidan.tar.gz.sha256 (SHA256: c0a10e348d924a8e5f2b6637a842d75e0a426d23fbec99e00bb0c2be7e42a918)
+
 zaidan@ZaidanRP:~/final-project-so-group5$ echo "--- Checksum ASLI sebelum diubah ---"
 --- Checksum ASLI sebelum diubah ---
 zaidan@ZaidanRP:~/final-project-so-group5$ cat /tmp/uji_arsip_zaidan.tar.gz.sha256
 c0a10e348d924a8e5f2b6637a842d75e0a426d23fbec99e00bb0c2be7e42a918  /tmp/uji_arsip_zaidan.tar.gz
+
 zaidan@ZaidanRP:~/final-project-so-group5$ echo "TAMBAHAN_DATA_KORUP" >> /tmp/uji_arsip_zaidan.tar.gz
 zaidan@ZaidanRP:~/final-project-so-group5$ echo "--- Checksum BARU setelah arsip diubah ---"
 --- Checksum BARU setelah arsip diubah ---
 zaidan@ZaidanRP:~/final-project-so-group5$ sha256sum /tmp/uji_arsip_zaidan.tar.gz
 28a62c4dcf984e34649f2c18b1d5d3e0f38875621abf322e2e0ff4d031d1ecd6  /tmp/uji_arsip_zaidan.tar.gz
+
 zaidan@ZaidanRP:~/final-project-so-group5$ ./scripts/03_verify.sh check /tmp/uji_arsip_zaidan.tar.gz
 [2026-12-03 17:20:39] [ERROR] [User:zaidan] [PID:881] Verifikasi integritas GAGAL! Checksum '/tmp/uji_arsip_zaidan.tar.gz' tidak cocok (berkas berubah/rusak).
+
 zaidan@ZaidanRP:~/final-project-so-group5$ echo "Exit status Negatif Anggota 3 (harus 4): $?"
 Exit status Negatif Anggota 3 (harus 4): 4
+
+
+[4] PEMULIHAN & PEMBERSIHAN KONDISI UJI
+------------------------------------------------------------------------
 zaidan@ZaidanRP:~/final-project-so-group5$ rm -f /tmp/uji_arsip_zaidan.tar.gz /tmp/uji_arsip_zaidan.tar.gz.sha256
