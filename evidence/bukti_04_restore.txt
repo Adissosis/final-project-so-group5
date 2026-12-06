@@ -1,0 +1,52 @@
+=============================================================
+BUKTI PENGUJIAN H-7 — ANGGOTA 4 (PEMULIHAN DATA / RESTORE)
+=============================================================
+Penanggung Jawab : Edwardus Jonathan Immanuel (2510512113)
+Modul Script     : scripts/04_restore.sh
+Tanggal Uji      : 06 Desember 2026
+=============================================================
+
+[1] PERSIAPAN KONDISI AWAL & PEMBERSIHAN DIREKTORI UJI
+-------------------------------------------------------------
+vboxuser@Ubuntu:~/Documents/UAS-SO/final-project-so-group5$ rm -rf restore_test/*
+vboxuser@Ubuntu:~/Documents/UAS-SO/final-project-so-group5$ ARSIP=$(ls -t backups/*.tar.gz | head -n 1)
+vboxuser@Ubuntu:~/Documents/UAS-SO/final-project-so-group5$ echo "Menggunakan arsip: $ARSIP"
+Menggunakan arsip: backups/backup_20261206_151142.tar.gz
+
+
+[2] UJI POSITIF (+) — RESTORE ARSIP VALID & PEMBUKTIAN KONSISTENSI DATA
+-------------------------------------------------------------
+vboxuser@Ubuntu:~/Documents/UAS-SO/final-project-so-group5$ ./scripts/04_restore.sh "$ARSIP"
+[2026-12-06 15:20:10] [INFO] [User:vboxuser] [PID:8105] Verifikasi integritas LOLOS untuk 'backups/backup_20261206_151142.tar.gz'.
+[2026-12-06 15:20:10] [INFO] [User:vboxuser] [PID:8100] Restore succeeded: 3 item(s) successfully restored to '/home/vboxuser/Documents/UAS-SO/final-project-so-group5/restore_test'.
+
+vboxuser@Ubuntu:~/Documents/UAS-SO/final-project-so-group5$ echo "Exit status Positif Anggota 4 (harus 0): $?"
+Exit status Positif Anggota 4 (harus 0): 0
+
+vboxuser@Ubuntu:~/Documents/UAS-SO/final-project-so-group5$ ls -la restore_test/
+total 20
+drwxrwxr-x  2 vboxuser vboxuser 4096 Dec  6 15:20 .
+drwxrwxr-x 11 vboxuser vboxuser 4096 Dec  6 15:10 ..
+-rw-rw-r--  1 vboxuser vboxuser   35 Dec  6 15:10 inventaris.csv
+-rw-rw-r--  1 vboxuser vboxuser   38 Dec  6 15:10 laporan_keuangan.txt
+-rw-rw-r--  1 vboxuser vboxuser   39 Dec  6 15:10 notulen_rapat.txt
+
+vboxuser@Ubuntu:~/Documents/UAS-SO/final-project-so-group5$ diff -r tests/data_dummy/ restore_test/
+vboxuser@Ubuntu:~/Documents/UAS-SO/final-project-so-group5$ echo "Status perbandingan diff (0 = identik): $?"
+Status perbandingan diff (0 = identik): 0
+
+
+[3] UJI NEGATIF (-) — PENOLAKAN RESTORE TERHADAP ARSIP RUSAK/KORUP
+-------------------------------------------------------------
+vboxuser@Ubuntu:~/Documents/UAS-SO/final-project-so-group5$ echo "RUSAK" > /tmp/arsip_rusak.tar.gz
+vboxuser@Ubuntu:~/Documents/UAS-SO/final-project-so-group5$ ./scripts/04_restore.sh /tmp/arsip_rusak.tar.gz /tmp/gagal
+[2026-12-06 15:24:15] [ERROR] [User:vboxuser] [PID:8167] Verifikasi gagal: Berkas checksum '/tmp/arsip_rusak.tar.gz.sha256' tidak ditemukan.
+[2026-12-06 15:24:15] [ERROR] [User:vboxuser] [PID:8158] Restore ABORTED: Archive '/tmp/arsip_rusak.tar.gz' is corrupted or failed checksum verification.
+
+vboxuser@Ubuntu:~/Documents/UAS-SO/final-project-so-group5$ echo "Exit status Negatif Anggota 4 (harus 5): $?"
+Exit status Negatif Anggota 4 (harus 5): 5
+
+
+[4] PEMULIHAN & PEMBERSIHAN KONDISI UJI
+-------------------------------------------------------------
+vboxuser@Ubuntu:~/Documents/UAS-SO/final-project-so-group5$ rm -rf /tmp/arsip_rusak.tar.gz /tmp/gagal
