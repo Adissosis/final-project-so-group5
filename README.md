@@ -7,6 +7,17 @@ Proyek Akhir Terintegrasi MK Sistem Operasi & Praktikum Sistem Operasi — S1 Si
 - **Pilihan Proyek:** 5A — Sistem Otomasi Backup dan Pemulihan Data Linux (5 Mahasiswa)
 - **Lingkungan VM Linux:** Ubuntu Desktop 26.04 LTS, 2 vCPU, 6 GB RAM
 
+## Rancangan User, Group, & Matriks Hak Akses (Proteksi)
+
+Sistem dirancang agar tidak dijalankan seluruhnya menggunakan akun `root`. Matriks hak akses:
+
+| Akun / Grup | Peran | Direktori Sumber | Direktori Backup (`backups/`) | Arsip `.tar.gz` (`chmod 640`) | Direktori Laporan (`output/`) |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| `operator_backup` (Owner) | Menjalankan backup & restore | Read (`r-x`) | Read/Write (`rwx`) | Read/Write (`rw-`) | Read/Write (`rwx`) |
+| Grup `backup_grp` | Auditor / pembaca internal | Read (`r-x`) | Read (`r-x`) | Read (`r--`) | Read (`r-x`) |
+| `user_tamu` (Others) | Pengguna luar (uji negatif) | Ditolak (`---`) | Ditolak (`---`) | Ditolak (`---`) | Ditolak (`---`) |
+| Docker (`alpine:3.20`) | Pembaca laporan via container | Tidak di-mount | Tidak di-mount | Tidak di-mount | **Read-Only** (`bind,readonly`) |
+
 ## Arsitektur & Alur Kerja Sistem
 
     [User Operator]
@@ -25,15 +36,6 @@ Proyek Akhir Terintegrasi MK Sistem Operasi & Praktikum Sistem Operasi — S1 Si
     [Pemulihan Data]
     [04_restore.sh] ──► Panggil [03_verify.sh check] ──► Jika valid, ekstrak ke restore_test/ (exit 0 / 5)
 
-## Rancangan User, Group, & Matriks Hak Akses (Proteksi)
-Sistem dirancang agar tidak dijalankan seluruhnya menggunakan akun `root`. Matriks hak akses:
-
-| Akun / Grup | Peran | Direktori Sumber | Direktori Backup (`backups/`) | Arsip `.tar.gz` (`chmod 640`) | Direktori Laporan (`output/`) |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| `operator_backup` (Owner) | Menjalankan backup & restore | Read (`r-x`) | Read/Write (`rwx`) | Read/Write (`rw-`) | Read/Write (`rwx`) |
-| Grup `backup_grp` | Auditor / pembaca internal | Read (`r-x`) | Read (`r-x`) | Read (`r--`) | Read (`r-x`) |
-| `user_tamu` (Others) | Pengguna luar (uji negatif) | Ditolak (`---`) | Ditolak (`---`) | Ditolak (`---`) | Ditolak (`---`) |
-| Docker (`alpine:3.20`) | Pembaca laporan via container | Tidak di-mount | Tidak di-mount | Tidak di-mount | **Read-Only** (`bind,readonly`) |
 
 ## Pembagian Tanggung Jawab, Skenario (+/-), & Analisis SO
 
