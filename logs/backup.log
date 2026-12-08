@@ -10,3 +10,39 @@
 [2026-11-23 05:16:35] [ERROR] [User:adis] [PID:9289] Arsip gagal: Direktori tujuan '/tmp/uji_5a_readonly' tidak memiliki izin tulis (read-only).
 [2026-12-02 17:53:17] [INFO] [User:shahzaib12] [PID:4392] Arsip sukses: 'backups/backup_20261202_175317.tar.gz' terbentuk (4 entri, permission 640).
 [2026-12-02 17:53:17] [ERROR] [User:shahzaib12] [PID:4414] Arsip gagal: Direktori tujuan '/tmp/uji_5a_readonly' tidak memiliki izin tulis (read-only).
+[2026-12-06 09:05:33] [INFO] [User:adis] [PID:9354] Validasi sukses: Sumber 'tests/data_dummy' memiliki 3 item.
+[2026-12-06 09:05:33] [ERROR] [User:adis] [PID:9363] Validasi gagal: Parameter sumber atau tujuan kosong.
+[2026-12-06 09:05:33] [ERROR] [User:adis] [PID:9372] Validasi gagal: Direktori sumber '/tmp/folder_tidak_ada_5a' tidak ditemukan atau tidak memiliki izin baca.
+[2026-12-06 09:05:33] [ERROR] [User:adis] [PID:9381] Validasi gagal: Direktori sumber '/tmp/uji_5a_kosong' kosong (0 berkas).
+[2026-12-08 07:19:14] [INFO] [User:adis] [PID:8209] Lock acquired (PID: 8209). Starting automated backup pipeline...
+[2026-12-08 07:19:14] [INFO] [User:adis] [PID:8220] Validasi sukses: Sumber '/tmp/beban_5mb' memiliki 1 item.
+[2026-12-08 07:19:14] [INFO] [User:adis] [PID:8229] Arsip sukses: '/tmp/out_beban/backup_20261208_071914.tar.gz' terbentuk (2 entri, permission 640).
+[2026-12-08 07:19:14] [INFO] [User:adis] [PID:8248] Checksum dibuat: /tmp/out_beban/backup_20261208_071914.tar.gz.sha256 (SHA256: e2f5bdd5bcbae9b85f978fb8d2a9af0176a6678c4a4c729e4eaa1d9fadacc9d3)
+[2026-12-08 07:19:14] [INFO] [User:adis] [PID:8260] Verifikasi integritas LOLOS untuk '/tmp/out_beban/backup_20261208_071914.tar.gz'.
+[2026-12-08 07:19:14] [INFO] [User:adis] [PID:8209] Report successfully updated at '/home/adis/Documents/UAS-SO/final-project-so-group5/output/laporan.txt'. Backup pipeline finished.
+[2026-12-08 08:32:10] [INFO] [User:adis] [PID:14490] Lock acquired (PID: 14490). Starting automated backup pipeline...
+[2026-12-08 08:32:10] [INFO] [User:adis] [PID:14501] Validasi sukses: Sumber '/tmp/beban_5mb' memiliki 1 item.
+[2026-12-08 08:32:10] [INFO] [User:adis] [PID:14510] Arsip sukses: '/tmp/out_beban/backup_20261208_083210.tar.gz' terbentuk (2 entri, permission 640).
+[2026-12-08 08:32:10] [INFO] [User:adis] [PID:14529] Checksum dibuat: /tmp/out_beban/backup_20261208_083210.tar.gz.sha256 (SHA256: 568ecde56c24cc5c9a8074724061ce3d21e527409c1a4a072638e3d70d8f7072)
+[2026-12-08 08:32:10] [INFO] [User:adis] [PID:14541] Verifikasi integritas LOLOS untuk '/tmp/out_beban/backup_20261208_083210.tar.gz'.
+[2026-12-08 08:32:10] [INFO] [User:adis] [PID:14490] Report successfully updated at '/home/adis/Documents/UAS-SO/final-project-so-group5/output/laporan.txt'. Backup pipeline finished.
+[2026-12-08 08:32:23] [INFO] [User:adis] [PID:14602] Lock acquired (PID: 14602). Starting automated backup pipeline...
+[2026-12-08 08:32:23] [INFO] [User:adis] [PID:14613] Validasi sukses: Sumber '/tmp/beban_50mb' memiliki 1 item.
+[2026-12-08 08:32:24] [INFO] [User:adis] [PID:14622] Arsip sukses: '/tmp/out_beban/backup_20261208_083223.tar.gz' terbentuk (2 entri, permission 640).
+[2026-12-08 08:32:24] [INFO] [User:adis] [PID:14660] Checksum dibuat: /tmp/out_beban/backup_20261208_083223.tar.gz.sha256 (SHA256: 78ac41c3e7254e44a83009d2bc7b24fae3a9ab4fd7f4b619de4bcd84289a4507)
+[2026-12-08 08:32:24] [INFO] [User:adis] [PID:14672] Verifikasi integritas LOLOS untuk '/tmp/out_beban/backup_20261208_083223.tar.gz'.
+[2026-12-08 08:32:24] [INFO] [User:adis] [PID:14602] Report successfully updated at '/home/adis/Documents/UAS-SO/final-project-so-group5/output/laporan.txt'. Backup pipeline finished.
+[2026-12-08 08:32:29] [INFO] [User:adis] [PID:14719] Lock acquired (PID: 14719). Starting automated backup pipeline...
+[2026-12-08 08:32:29] [INFO] [User:adis] [PID:14730] Validasi sukses: Sumber 'tests/data_dummy' memiliki 3 item.
+[2026-12-08 08:32:29] [INFO] [User:adis] [PID:14739] Arsip sukses: 'backups/backup_20261208_083229.tar.gz' terbentuk (4 entri, permission 640).
+[2026-12-08 08:32:29] [INFO] [User:adis] [PID:14758] Checksum dibuat: backups/backup_20261208_083229.tar.gz.sha256 (SHA256: df5f3d4f645adb94d0cf56adc91f5e22afd4b1ad87e9a339918c1e453602be12)
+[2026-12-08 08:32:29] [INFO] [User:adis] [PID:14770] Verifikasi integritas LOLOS untuk 'backups/backup_20261208_083229.tar.gz'.
+[2026-12-08 08:32:29] [INFO] [User:adis] [PID:14719] Report successfully updated at '/home/adis/Documents/UAS-SO/final-project-so-group5/output/laporan.txt'. Backup pipeline finished.
+[2026-12-08 08:33:47] [INFO] [User:adis] [PID:15009] Validasi sukses: Sumber 'tests/data_dummy' memiliki 3 item.
+[2026-12-08 08:33:47] [ERROR] [User:adis] [PID:15030] Validasi gagal: Parameter sumber atau tujuan kosong.
+[2026-12-08 08:33:47] [ERROR] [User:adis] [PID:15047] Validasi gagal: Direktori sumber '/tmp/folder_tidak_ada_5a' tidak ditemukan atau tidak memiliki izin baca.
+[2026-12-08 08:33:47] [ERROR] [User:adis] [PID:15064] Validasi gagal: Direktori sumber '/tmp/uji_5a_kosong' kosong (0 berkas).
+[2026-12-08 08:54:51] [INFO] [User:adis] [PID:15870] Validasi sukses: Sumber 'tests/data_dummy' memiliki 3 item.
+[2026-12-08 08:55:06] [ERROR] [User:adis] [PID:15926] Validasi gagal: Parameter sumber atau tujuan kosong.
+[2026-12-08 08:55:11] [ERROR] [User:adis] [PID:15954] Validasi gagal: Direktori sumber '/tmp/folder_tidak_ada_5a' tidak ditemukan atau tidak memiliki izin baca.
+[2026-12-08 08:55:33] [ERROR] [User:adis] [PID:16010] Validasi gagal: Direktori sumber '/tmp/uji_5a_kosong' kosong (0 berkas).
