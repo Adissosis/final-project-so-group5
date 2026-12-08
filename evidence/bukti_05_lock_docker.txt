@@ -1,15 +1,15 @@
 === BUKTI UJI CP-3 ANGGOTA 5 (KENNY) ===
-Tanggal: Tue Dec  8 18:30:12 WIB 2026
+Tanggal: Tue Dec  8 18:37:57 WIB 2026
 
 --- 1. UJI FLOCK LOCK (KONKURENSI) ---
-[2026-12-08 18:30:12] [INFO] [User:kenny] [PID:1886] Lock acquired (PID: 1886). Starting automated backup pipeline...
-[2026-12-08 18:30:12] [INFO] [User:kenny] [PID:1886] Simulating workload for 8 seconds...
-[2026-12-08 18:30:14] [ERROR] [User:kenny] [PID:1904] Lock Conflict: Another backup process is already running! Duplicate execution rejected.
+[2026-12-08 18:37:57] [INFO] [User:kenny] [PID:2268] Lock acquired (PID: 2268). Starting automated backup pipeline...
+[2026-12-08 18:37:57] [INFO] [User:kenny] [PID:2268] Simulating workload for 8 seconds...
+[2026-12-08 18:37:59] [ERROR] [User:kenny] [PID:2286] Lock Conflict: Another backup process is already running! Duplicate execution rejected.
 Exit code proses 2 (harus 6): 6
-[2026-12-08 18:30:20] [INFO] [User:kenny] [PID:1915] Validasi sukses: Sumber 'tests/data_dummy' memiliki 3 item.
-[2026-12-08 18:30:20] [INFO] [User:kenny] [PID:1943] Checksum dibuat: backups/backup_20261208_183020.tar.gz.sha256 (SHA256: d216ac91727e6ac4ba95ee83ce78eb6e7dcc9bde0297b288705d3f0811a64d19)
-[2026-12-08 18:30:20] [INFO] [User:kenny] [PID:1955] Verifikasi integritas LOLOS untuk 'backups/backup_20261208_183020.tar.gz'.
-[2026-12-08 18:30:20] [INFO] [User:kenny] [PID:1886] Report successfully updated at '/home/kenny/Documents/UAS-SO/final-project-so-group5/output/laporan.txt'. Backup pipeline finished.
+[2026-12-08 18:38:05] [INFO] [User:kenny] [PID:2297] Validasi sukses: Sumber 'tests/data_dummy' memiliki 3 item.
+[2026-12-08 18:38:05] [INFO] [User:kenny] [PID:2325] Checksum dibuat: backups/backup_20261208_183805.tar.gz.sha256 (SHA256: d216ac91727e6ac4ba95ee83ce78eb6e7dcc9bde0297b288705d3f0811a64d19)
+[2026-12-08 18:38:05] [INFO] [User:kenny] [PID:2337] Verifikasi integritas LOLOS untuk 'backups/backup_20261208_183805.tar.gz'.
+[2026-12-08 18:38:05] [INFO] [User:kenny] [PID:2268] Report successfully updated at '/home/kenny/Documents/UAS-SO/final-project-so-group5/output/laporan.txt'. Backup pipeline finished.
 Exit code proses 1 (harus 0): 0
 
 --- 2. UJI DOCKER BIND MOUNT READ-ONLY (alpine:3.20) ---
@@ -18,15 +18,15 @@ Digest: sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
 Status: Image is up to date for alpine:3.20
 docker.io/library/alpine:3.20
 [SHA256 SEBELUM]
-2addf644542c8d0792caaff072abc0f6efec21dd1d80f0906ce0247568e7a5cb  output/laporan.txt
+24a6a798034d5be74d3a580cc84098e131e57d34b9fe3c7077251f1d71522331  output/laporan.txt
 [UJI POSITIF: BACA]
 =========================================================
 LINUX AUTOMATED BACKUP & VERIFICATION REPORT (TOPIC 5A)
 =========================================================
-Execution Time      : 2026-12-08 18:30:20
-Executing User      : kenny (PID: 1886)
+Execution Time      : 2026-12-08 18:38:05
+Executing User      : kenny (PID: 2268)
 Source Directory    : tests/data_dummy
-Archive Name        : backup_20261208_183020.tar.gz
+Archive Name        : backup_20261208_183805.tar.gz
 Archive Size        : 4.0K
 SHA256 Checksum     : d216ac91727e6ac4ba95ee83ce78eb6e7dcc9bde0297b288705d3f0811a64d19
 Verification Status : PASSED VERIFICATION (EXIT STATUS 0)
@@ -36,9 +36,10 @@ Archive History in Destination Directory:
 - backup_20261208_182245.tar.gz (4.0K)
 - backup_20261208_182755.tar.gz (4.0K)
 - backup_20261208_183020.tar.gz (4.0K)
+- backup_20261208_183805.tar.gz (4.0K)
 Exit code baca (harus 0): 0
 [UJI NEGATIF: TULIS]
 sh: can't create /data/laporan.txt: Read-only file system
 Exit code tulis (harus != 0): 1
 [SHA256 SESUDAH]
-2addf644542c8d0792caaff072abc0f6efec21dd1d80f0906ce0247568e7a5cb  output/laporan.txt
+24a6a798034d5be74d3a580cc84098e131e57d34b9fe3c7077251f1d71522331  output/laporan.txt
